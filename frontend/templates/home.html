@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMRECON.AI — Vulnerability Scanner</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<canvas id="hero"></canvas>
+
+<header>
+  <div class="brand">SAMRECON<span>.AI</span></div>
+  <p class="tagline">Find the flaw before someone else does.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="tabs">
+      <button class="tab active" data-tab="url">Scan a website</button>
+      <button class="tab" data-tab="file">Scan an app file (.zip / .apk)</button>
+    </div>
+
+    <form id="url-form" class="tab-panel active">
+      <label for="url">Website address</label>
+      <input id="url" name="url" type="text" placeholder="https://example.com" autocomplete="off">
+      <label class="check"><input type="checkbox" id="url-authorized"> I own this site, or have written permission to test it.</label>
+      <button type="submit">Scan website</button>
+    </form>
+
+    <form id="file-form" class="tab-panel" enctype="multipart/form-data">
+      <label for="file">App package</label>
+      <input id="file" name="file" type="file" accept=".zip,.apk">
+      <label class="check"><input type="checkbox" id="file-authorized"> I own this app, or have written permission to test it.</label>
+      <button type="submit">Scan file</button>
+    </form>
+
+    <p id="status" role="status"></p>
+  </section>
+
+  {% if recent %}
+  <section class="panel recent">
+    <h2>Recent scans</h2>
+    <ul>
+      {% for r in recent %}
+      <li><a href="/report/{{ r.id }}">{{ r.target }}</a> <span class="pill">risk {{ r.risk_score }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="{{ url_for('static', filename='hero.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMRECON.AI — Find the flaw before someone else does</title>
+<meta name="description" content="SAMRECON.AI scans websites and app packages you own or have permission to test, matches known vulnerabilities, and explains findings in plain language. A cybersecurity course project by Team SAM.">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="hero-canvas"></canvas>
+
+<nav>
+  <div class="brand">SAMRECON<span>.AI</span></div>
+  <ul>
+    <li><a href="#how-it-works">How it works</a></li>
+    <li><a href="#demo">Demo</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#team">Team</a></li>
+  </ul>
+  <a class="cta" href="#get-code">Get the code</a>
+</nav>
+
+<section class="hero-section">
+  <h1>Find the flaw<br><span>before someone else does.</span></h1>
+  <p>SAMRECON.AI scans websites and app packages you own or have permission to test, checks them against known vulnerabilities, and explains every finding in plain language.</p>
+  <div class="hero-actions">
+    <a class="btn primary" href="#demo">Try the demo</a>
+    <a class="btn ghost" href="#how-it-works">See how it works</a>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <p class="eyebrow">How it works</p>
+  <h2>One path, two kinds of targets</h2>
+  <p class="lead">Every scan follows the same steps, whether you paste a website address or upload an app package.</p>
+  <div class="flow">
+    <div class="step">Paste a URL or upload a ZIP/APK</div>
+    <span class="arrow">&rarr;</span>
+    <div class="step">Confirm you're authorized to test it</div>
+    <span class="arrow">&rarr;</span>
+    <div class="step">Scanner checks headers, cookies, files, permissions</div>
+    <span class="arrow">&rarr;</span>
+    <div class="step">Detected software is matched against known CVEs</div>
+    <span class="arrow">&rarr;</span>
+    <div class="step">AI explains each finding and suggests a fix</div>
+  </div>
+</section>
+
+<section id="demo">
+  <p class="eyebrow">Live demo</p>
+  <h2>Try a sample scan</h2>
+  <p class="lead">This demo runs entirely in your browser using a fixed set of sample findings — it does not scan a real target. The full scanner runs locally from the source code below.</p>
+  <div class="panel">
+    <div class="demo-input">
+      <input id="demo-target" type="text" placeholder="Type any website address, e.g. example.com">
+      <button id="demo-run">Run demo scan</button>
+    </div>
+    <p class="demo-note">Demo using sample data. No real scan is performed on this page.</p>
+    <p id="demo-status"></p>
+    <div id="demo-results" hidden>
+      <div class="counts" id="demo-counts"></div>
+      <div id="demo-findings"></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <p class="eyebrow">Features</p>
+  <h2>What it checks</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Website scanning</h3>
+      <p>Missing security headers, missing HTTPS, weak cookie flags, and commonly exposed paths like .env or .git/config.</p>
+    </div>
+    <div class="card">
+      <h3>App package scanning</h3>
+      <p>Reads a ZIP/APK's files without running them: debuggable builds, backups left enabled, exported components, hardcoded secrets.</p>
+    </div>
+    <div class="card">
+      <h3>Known-vulnerability matching</h3>
+      <p>Detected software versions are checked against known CVEs, so an outdated component is flagged with its real-world impact.</p>
+    </div>
+    <div class="card">
+      <h3>Plain-language reports</h3>
+      <p>Each finding is explained in everyday language with a severity rating and a concrete fix, not just a technical code.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tech">
+  <p class="eyebrow">Built with</p>
+  <h2>Tech stack</h2>
+  <div class="stack">
+    <span>Python</span><span>Flask</span><span>SQLite</span><span>Three.js</span><span>NVD CVE data</span>
+  </div>
+</section>
+
+<section id="team">
+  <p class="eyebrow">Team SAM</p>
+  <h2>Who built this</h2>
+  <div class="team">
+    <div class="member"><h3>Syed Abubakr Kazmi</h3><p>Presentation &amp; pitch</p></div>
+    <div class="member"><h3>Muhammad Abdul Moiz</h3><p>Development</p></div>
+  </div>
+  <p class="lead" style="margin-top:1rem">A cybersecurity course project. Built to learn vulnerability detection, secure coding review and plain-language security communication.</p>
+</section>
+
+<section id="get-code">
+  <p class="eyebrow">Get the code</p>
+  <h2>Run the full scanner locally</h2>
+  <p class="lead">This page is a static demo. The real scanner is open source and runs on your own machine.</p>
+  <div class="hero-actions" style="justify-content:flex-start;margin-top:1.2rem">
+    <a class="btn primary" href="https://github.com/YOUR-USERNAME/samrecon-ai" target="_blank" rel="noopener">View on GitHub</a>
+  </div>
+  <p class="disclaimer">SAMRECON.AI flags likely issues for a human to confirm. It does not find every flaw that exists, and it is not a substitute for a professional security review. Only scan targets you own or have written permission to test.</p>
+</section>
+
+<footer>SAMRECON.AI &middot; Team SAM &middot; built for a cybersecurity course</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="hero.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

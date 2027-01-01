@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMRECON.AI report — {{ report.target }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="report-page">
+<header class="report-header">
+  <div class="brand">SAMRECON<span>.AI</span></div>
+  <a href="/" class="back">New scan</a>
+</header>
+
+<main>
+  <section class="panel">
+    <h1>Report: {{ report.target }}</h1>
+    <p class="meta">{{ report.type }} &middot; risk score {{ report.risk_score }}</p>
+    <div class="counts">
+      {% for sev in ["Critical","High","Medium","Low","Info"] %}
+      <div class="count {{ sev }}"><span>{{ report.counts[sev] }}</span>{{ sev }}</div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Findings</h2>
+    {% for f in report.findings %}
+    <article class="finding {{ f.severity }}">
+      <h3>{{ f.kind }} <span class="badge">{{ f.severity }}</span></h3>
+      <p>{{ f.detail }}</p>
+    </article>
+    {% endfor %}
+  </section>
+
+  <p class="disclaimer">This report lists likely issues for a human to confirm. No scanner, including this one, finds every flaw or is free of false positives.</p>
+</main>
+</body>
+</html>
